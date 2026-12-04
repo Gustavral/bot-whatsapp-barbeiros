@@ -1,0 +1,26 @@
+# Render Blueprint — Bot WhatsApp Barbeiros (Gustavo)
+# Como usar: no Render, New + > Blueprint > conecte o repositório GitHub
+# com estes arquivos. O Render cria o serviço sozinho a partir daqui.
+services:
+  - type: web
+    name: bot-whatsapp-barbeiros
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 60
+    healthCheckPath: /
+    envVars:
+      - key: VERIFY_TOKEN
+        value: bot-barbeiro-gustavo-2026
+      - key: GRAPH_API_VERSION
+        value: v21.0
+      - key: OWNER_WHATSAPP
+        value: 5522981548592
+      - key: PACK_URL
+        value: https://exemplo.com/pack-barbeiro
+      - key: SALES_PAGE_URL
+        value: https://exemplo.com/pack-barbeiro
+      # PREENCHER NO PAINEL DO RENDER (não coloque segredos neste arquivo):
+      # WHATSAPP_TOKEN  -> token permanente de System User (começa com EAA...)
+      # PHONE_NUMBER_ID -> ID do número +55 22 99287-8924 (WhatsApp > API Setup)
+      # PIX_KEY         -> chave Pix do Gustavo
